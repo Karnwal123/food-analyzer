@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Modern Premium Color Palette */
+  /* Primary: Rich Teal */
+  --primary: oklch(0.5 0.28 180);
+  /* Secondary: Vibrant Coral-Orange (CHANGED from purple) */
+  --secondary: oklch(0.62 0.25 25);
+  /* Accent: Golden Yellow */
+  --accent: oklch(0.68 0.22 60);
+
+  --background: oklch(0.99 0.001 200);
+  --foreground: oklch(0.15 0.01 210);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 210);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 210);
+
+  --primary-foreground: oklch(1 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.92 0.01 200);
+  --muted-foreground: oklch(0.5 0.01 210);
+  --accent-foreground: oklch(0.15 0.01 210);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.01 200);
+  --input: oklch(0.96 0.01 200);
+  --ring: oklch(0.5 0.28 180);
+  --chart-1: oklch(0.68 0.22 60);
+  --chart-2: oklch(0.55 0.26 290);
+  --chart-3: oklch(0.5 0.28 180);
+  --chart-4: oklch(0.7 0.15 100);
+  --chart-5: oklch(0.65 0.18 140);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --primary: oklch(0.62 0.28 180);
+  /* Updated secondary to coral-orange from purple */
+  --secondary: oklch(0.72 0.25 25);
+  --accent: oklch(0.75 0.22 60);
+
+  --background: oklch(0.08 0.01 210);
+  --foreground: oklch(0.95 0.01 200);
+  --card: oklch(0.14 0.01 210);
+  --card-foreground: oklch(0.95 0.01 200);
+  --popover: oklch(0.14 0.01 210);
+  --popover-foreground: oklch(0.95 0.01 200);
+  --primary-foreground: oklch(0.08 0 0);
+  --secondary-foreground: oklch(0.08 0 0);
+  --muted: oklch(0.28 0.01 210);
+  --muted-foreground: oklch(0.7 0.01 200);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.9 0 0);
+  --border: oklch(0.28 0.01 210);
+  --input: oklch(0.22 0.01 210);
+  --ring: oklch(0.62 0.28 180);
+  --chart-1: oklch(0.75 0.22 60);
+  --chart-2: oklch(0.65 0.26 290);
+  --chart-3: oklch(0.62 0.28 180);
+  --chart-4: oklch(0.8 0.15 100);
+  --chart-5: oklch(0.75 0.18 140);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Smooth animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.85;
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.3), 0 0 40px rgba(79, 172, 254, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(79, 172, 254, 0.5), 0 0 60px rgba(79, 172, 254, 0.25);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateInUp {
+  from {
+    opacity: 0;
+    transform: rotateX(90deg) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0px);
+  }
+}
+
+@keyframes shimmerGradient {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out;
+}
+.animate-slideUp {
+  animation: slideUp 0.7s ease-out cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-slideInLeft {
+  animation: slideInLeft 0.7s ease-out cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+.animate-scaleIn {
+  animation: scaleIn 0.6s ease-out cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-rotateInUp {
+  animation: rotateInUp 0.8s ease-out cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.animate-shimmerGradient {
+  animation: shimmerGradient 3s linear infinite;
+}
+.animate-slideInUp {
+  animation: slideInUp 0.6s ease-out cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Smooth transitions */
+button,
+.button,
+a {
+  transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.card,
+.card-item {
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+input,
+textarea,
+select {
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Enhanced hover effects */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 50px rgba(79, 172, 254, 0.15), 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hover-glow {
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(79, 172, 254, 0.5), 0 0 60px rgba(79, 172, 254, 0.2);
+}
+
+/* Gradient text animation */
+.animate-gradient-text {
+  background: linear-gradient(-45deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+  background-size: 300% 300%;
+  animation: shimmerGradient 8s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Updated background styles for all sections with premium modern aesthetic */
+.hero-bg {
+  background: linear-gradient(
+      135deg,
+      rgba(79, 172, 254, 0.85) 0%,
+      rgba(255, 120, 80, 0.8) 50%,
+      rgba(237, 201, 72, 0.75) 100%
+    ), url("/hero-food-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.how-to-bg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 253, 250, 0.96) 100%),
+    url("/how-to-use-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.gallery-bg {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 255, 250, 0.95) 100%),
+    url("/gallery-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.analyzer-bg {
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.15) 0%, rgba(255, 120, 80, 0.12) 50%, rgba(237, 201, 72, 0.1) 100%),
+    url("/analyzer-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  background-blend-mode: overlay;
+}
+
+.faq-bg {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 245, 240, 0.96) 100%), url("/faq-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.support-bg {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 255, 255, 0.95) 100%),
+    url("/support-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.footer-bg {
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.9) 0%, rgba(255, 120, 80, 0.85) 100%), url("/footer-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Background overlay utility */
+.bg-overlay-light {
+  position: relative;
+}
+
+.bg-overlay-light::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
