@@ -16,7 +16,19 @@ export function AnalyzerSection() {
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files?.[0]) {
-      setImageFile(e.target.files[0])
+      const file = e.target.files[0]
+      setImageFile(file)
+      
+      // If no food name is entered, extract it from the image filename
+      if (!foodName) {
+        const fileName = file.name.replace(/\.[^/.]+$/, "") // Remove file extension
+        const formattedName = fileName
+          .replace(/[_-]/g, " ") // Replace underscores and hyphens with spaces
+          .split(" ")
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+          .join(" ") // Capitalize each word
+        setFoodName(formattedName)
+      }
     }
   }
 
@@ -30,8 +42,11 @@ export function AnalyzerSection() {
 
     // Simulate API call
     setTimeout(() => {
+      // Use foodName if available, otherwise try to extract from image filename
+      const analyzedName = foodName || (imageFile ? imageFile.name.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ") : "Analyzed Food")
+      
       setResult({
-        name: foodName || "Analyzed Food",
+        name: analyzedName,
         protein: "12.5g",
         calories: "185",
         carbs: "28g",
