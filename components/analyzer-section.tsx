@@ -19,16 +19,14 @@ export function AnalyzerSection() {
       const file = e.target.files[0]
       setImageFile(file)
       
-      // If no food name is entered, extract it from the image filename
-      if (!foodName) {
-        const fileName = file.name.replace(/\.[^/.]+$/, "") // Remove file extension
-        const formattedName = fileName
-          .replace(/[_-]/g, " ") // Replace underscores and hyphens with spaces
-          .split(" ")
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-          .join(" ") // Capitalize each word
-        setFoodName(formattedName)
-      }
+      // Extract food name from image filename and reset the text input
+      const fileName = file.name.replace(/\.[^/.]+$/, "") // Remove file extension
+      const formattedName = fileName
+        .replace(/[_-]/g, " ") // Replace underscores and hyphens with spaces
+        .split(" ")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(" ") // Capitalize each word
+      setFoodName(formattedName)
     }
   }
 
@@ -40,25 +38,63 @@ export function AnalyzerSection() {
 
     setLoading(true)
 
-    // Simulate API call
-    setTimeout(() => {
-      // Use foodName if available, otherwise try to extract from image filename
-      const analyzedName = foodName || (imageFile ? imageFile.name.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ") : "Analyzed Food")
+    try {
+      // Extract food name from image if needed
+      let searchQuery = foodName || ''
+      if (imageFile && !foodName) {
+        searchQuery = imageFile.name
+          .replace(/\.[^/.]+$/, '') // Remove extension
+          .replace(/[_-]/g, ' ') // Replace underscores/hyphens with spaces
+      }
+
+      const apiKey = process.env.NEXT_PUBLIC_USDA_API_KEY || 'NXB50yfqOkQh86AxXjBVFCf5pB3Rhiowl3lmca7u'
       
+      // Call USDA API directly
+      const response = await fetch(
+        `https://api.nal.usda.gov/fdc/v1/foods/search?query=${searchQuery}&pageSize=1&api_key=${apiKey}`
+      )
+
+      if (!response.ok) {
+        throw new Error(`API Error: ${response.status} ${response.statusText}`)
+      }
+
+      const data = await response.json()
+      
+      if (!data.foods || data.foods.length === 0) {
+        throw new Error(`No nutritional data found for "${searchQuery}"`)
+      }
+
+      const food = data.foods[0]
+      const nutrients = food.foodNutrients || []
+
+      // Helper function to get nutrient value
+      const getNutrientValue = (nutrientId: number) => {
+        const nutrient = nutrients.find((n: any) => n.nutrientId === nutrientId)
+        if (!nutrient) return 'N/A'
+        const value = nutrient.value || 0
+        const unit = nutrient.unitName || ''
+        return `${value.toFixed(1)}${unit}`
+      }
+
+      // Set the result from API response
       setResult({
-        name: analyzedName,
-        protein: "12.5g",
-        calories: "185",
-        carbs: "28g",
-        fat: "4.2g",
-        fiber: "3.8g",
-        iron: "2.1mg",
-        calcium: "85mg",
-        vitamin_c: "15mg",
+        name: food.description || searchQuery,
+        protein: getNutrientValue(1003),
+        calories: getNutrientValue(1008).replace('kcal', ''),
+        carbs: getNutrientValue(1005),
+        fat: getNutrientValue(1004),
+        fiber: getNutrientValue(1079),
+        iron: getNutrientValue(1089),
+        calcium: getNutrientValue(1087),
+        vitamin_c: getNutrientValue(1162),
       })
       setAnalyzed(true)
+    } catch (error) {
+      console.error('Error analyzing food:', error)
+      alert(`Failed to analyze food: ${error instanceof Error ? error.message : 'Unknown error'}`)
+    } finally {
       setLoading(false)
-    }, 2000)
+    }
   }
 
   return (
